@@ -9,6 +9,8 @@ Then T1 reserves R1 and then CPU scheduler gets it out. Then T2 starts to run an
 
 None of them will ever terminate, none of them will ever release its critical sections.
 
+***
+
 In the worst case scenario, you could have sixty threads running in a _good_ way, they are locking theirs mutex in a _correct_ order (for example, first locks R2 and then locks R1, then releases R1 and then releases R2). But at some point a new functionality starts to lock in a _bad_ way (works over R1 and then R2), then all your threads will become locked in some (short) space of time.
 
 ## Let's start
@@ -21,6 +23,29 @@ There will be some threads running in parallel using resources by using the clas
 If one resource becomes unavailable then it will be managed by [ResourceBroker](https://github.com/ciscoruiz/emc2/blob/master/problems/03_nested_resources/ResourceBroker.hpp) until it will be available again.
 
 [ResourceBroker](https://github.com/ciscoruiz/emc2/blob/master/problems/03_nested_resources/ResourceBroker.hpp) maintains the list of resources to be used and the list of resources to be recovered.
+
+There will be a lot of threads running the next function:
+
+    void brokerMethod (ResourceBroker& broker, ResourceRecover& recover)
+    {
+        for (int ii = 0; ii < 1000; ++ ii) {
+            std::unique_lock <std::mutex> r1 (broker.getMutex ());
+            try {
+                 std::shared_ptr <Resource> resource = broker.select (r1);
+                 try {
+                     resource->use (ii);
+                 }
+                 catch (std::runtime_error& ex) {
+                     broker.erase (r1, resource);
+                     std::unique_lock <std::mutex> r2 (recover.getMutex ());
+                     recover.error (r2, resource);
+                 }
+           } 
+           catch (std::runtime_error& ex) {
+               std::this_thread::yield();
+           }    
+        }
+    }
 
 As you can imagine both list of resources must be mutually exclusive.
 * Try to understand why/where/when threads start.

@@ -1,6 +1,6 @@
 # Introduction
 
-**Multithreading** is the ability of a program or an operating system process to manage its use by more than one user at a time and to even manage multiple requests by the same user without having to have multiple copies of the programming running in the computer.
+>**Multithreading** is the ability of a program or an operating system process to manage its use by more than one user at a time and to even manage multiple requests by the same user without having to have multiple copies of the programming running in the computer.
 
 The main target of these sessions is to spread some knowledge about techniques and concepts used in multithreaded programming.
 

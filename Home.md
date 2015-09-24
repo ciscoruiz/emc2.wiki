@@ -19,10 +19,11 @@ After these five sessions we hope you will know:
 
 # General Linux environment
 
-All source code of these sessions has been developed using ELX (Ericsson distribution of Ubuntu 14.04) configured as dual-core and running g++ version 4.8 (there is some functionality available since g++ version 4.6 but it is not complete).
+All source code of these sessions has been developed using ELX (Ericsson distribution of Ubuntu 14.04) on a  quad-core with 8 Gigabytes of memory and running g++ version 4.8 (there is some functionality available since g++ version 4.6 but it is not complete).
 
 you should install package **libboost-all-dev**.
 
 To generate executable files you will use **make** tool. 
 
 You need to install **valgrind** package and tools **helgrind** and **DRD** which will be very useful to study what is happening during our multithread execution.
+

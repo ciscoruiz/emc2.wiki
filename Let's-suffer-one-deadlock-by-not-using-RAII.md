@@ -18,5 +18,4 @@ Try to change the code in dirty to solve the problem. There is two main ways to 
 
 The first way to solve the problem must be very straight forward, but you can read some cons about your possible solution in [Recursive Lock (Mutex) vs Non-Recursive Lock (Mutex)](http://stackoverflow.com/questions/187761/recursive-lock-mutex-vs-non-recursive-lock-mutex).
 
-
-
+There is a second way to solve this problem but you should think about a solution based in logical layers. 

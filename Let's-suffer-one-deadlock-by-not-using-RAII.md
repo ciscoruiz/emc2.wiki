@@ -4,6 +4,8 @@ This meant that we must not work with mutex directly, we must lock/unlock then b
 
 You should study/compile/run the [source code](https://github.com/ciscoruiz/emc2/blob/master/problems/01_RAII/dirty.cpp) 
 
+The small source code is trying to subtract from an account until there is any money in it. Then something happens.
+
 * Try to understand why/where/when threads start.
 * Try to understand what threads are running.
 * Try to understand why/where/when threads terminate.

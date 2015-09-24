@@ -26,26 +26,13 @@ If one resource becomes unavailable then it will be managed by [ResourceBroker](
 
 There will be a lot of threads running the next function:
 
-    void brokerMethod (ResourceBroker& broker, ResourceRecover& recover)
-    {
-        for (int ii = 0; ii < 1000; ++ ii) {
-            std::unique_lock <std::mutex> r1 (broker.getMutex ());
-            try {
-                 std::shared_ptr <Resource> resource = broker.select (r1);
-                 try {
-                     resource->use (ii);
-                 }
-                 catch (std::runtime_error& ex) {
-                     broker.erase (r1, resource);
-                     std::unique_lock <std::mutex> r2 (recover.getMutex ());
-                     recover.error (r2, resource);
-                 }
-           } 
-           catch (std::runtime_error& ex) {
-               std::this_thread::yield();
-           }    
-        }
-    }
+> [void brokerMethod (ResourceBroker& broker, ResourceRecover& recover)]
+(https://github.com/ciscoruiz/emc2/blob/master/problems/03_nested_resources/dirty.cpp#L10)
+
+Notice that one thread will yield its CPU slot to another thread when it cannot get any resource. Notice order of resources acquisition.
+
+There will be only one thread running the recovery method:
+> [void recoverMethod (ResourceBroker& broker, ResourceRecover& recover)] (https://github.com/ciscoruiz/emc2/blob/master/problems/03_nested_resources/dirty.cpp#L33)
 
 As you can imagine both list of resources must be mutually exclusive.
 * Try to understand why/where/when threads start.

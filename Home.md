@@ -29,4 +29,31 @@ You need to install **valgrind** package and tools **helgrind** and **DRD** whic
 
 You could compile the problems and solutions going to its directory and running **Makefile**.
 
+# Study what it is happening in our multithreaded programs.
+
+To study problems related with multithreaded programming we count with two useful tools which run under **valgrind** ecosystem.
+
+**Helgrind** and **DRD** store information related to multithread execution and try to show the list of detected problems. What is better? No one, it depends what kind of problem we are studying. You should run the two of them to know what is better for finding out your problem.
+
+To run this code by using these tools you must run the next two commands:
+
+> valgrind -v --tool=helgrind ./dirty
+
+> valgrind -v --tool=drd ./dirty
+
+These commands will show you the list of problems related to multithreading detected during the execution of the program.
+
+Both tools can detect hundreds of false errors related with STL, boost and other system libraries. You will need one cleaner report about your execution to be able to solve problems. This guide will tell you how to create the file to configure every tool to ignore problems that are not important for us.
+
+You have helgrind.supp and drd.supp which contain pre-generated filters to avoid too much noise around our issue.
+
+Run this code again, but this time you must indicate the suppression file:
+
+> valgrind -v --tool=helgrind --suppressions=helgrind.supp ./dirty
+
+> valgrind -v --tool=drd --suppressions=drd.supp ./dirty
+
+As you can see our problem now it is much cleaner.
+
+# Let's have some fun.
 [[First Sesson|Let's suffer one deadlock by not using RAII]]

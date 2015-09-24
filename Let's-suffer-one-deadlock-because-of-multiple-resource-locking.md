@@ -18,6 +18,8 @@ We are going to describe this kind of problem on a “real” situation. Let’s
 
 When one resource becomes unavailable it will be annotated in the list of the agent who is responsible to recover its functionality, and it will be removed from the list of resources to use.
 
+You should study/compile/run the [source code](https://github.com/ciscoruiz/emc2/tree/master/problems/03_nested_resources) 
+
 There will be some threads running in parallel using resources by using the class [ResourceBroker](https://github.com/ciscoruiz/emc2/blob/master/problems/03_nested_resources/ResourceBroker.hpp). This class will make a round-robin delivery over available resources.
 
 If one resource becomes unavailable then it will be managed by [ResourceBroker](https://github.com/ciscoruiz/emc2/blob/master/problems/03_nested_resources/ResourceBroker.hpp) until it will be available again.

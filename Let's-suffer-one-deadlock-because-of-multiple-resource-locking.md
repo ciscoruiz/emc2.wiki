@@ -34,6 +34,10 @@ Notice that one thread will yield its CPU slot to another thread when it cannot 
 There will be only one thread running the recovery method:
 > [void recoverMethod (ResourceBroker& broker, ResourceRecover& recover)] (https://github.com/ciscoruiz/emc2/blob/master/problems/03_nested_resources/dirty.cpp#L33)
 
+The [main](https://github.com/ciscoruiz/emc2/blob/master/problems/03_nested_resources/dirty.cpp#L57)  method will create threads to run this two operations.
+
+Notice that we are using a detached thread to manage recovery task, then you does not have to join to wait to finish this thread. It will terminate when the main program terminates. It is an usual way of doing background operations.
+
 As you can imagine both list of resources must be mutually exclusive.
 * Try to understand why/where/when threads start.
 * Try to understand what threads are running.

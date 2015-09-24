@@ -4,6 +4,8 @@ We have bad news, you do not need more than one thread and one Mutex to generate
 
 The good news is that this pattern of failure is easy to detect and it could be not much difficult to solve.
 
+You should study/compile/run the [source code](https://github.com/ciscoruiz/emc2/blob/master/problems/02_auto_deadlock/dirty.cpp) 
+
 ## Let's start
 * Try to understand why/where/when threads start.
 * Try to understand what threads are running.

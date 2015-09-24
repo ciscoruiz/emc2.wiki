@@ -11,3 +11,18 @@ If you think you do not have enough knowledge to start these sessions, don't wor
 After reading and seeing these two pages, perhaps you do not need to do these sessions, but you can come and share your knowledge with all of us.
 
 After these five sessions we hope you will know:
+
+1. Life cycle of threads.
+2. Techniques to avoid dead locks.
+3. Techniques to synchronize threads efficiently.
+4. How to using helgrind and DRD.
+
+# General Linux environment
+
+All source code of these sessions has been developed using ELX (Ericsson distribution of Ubuntu 14.04) configured as dual-core and running g++ version 4.8 (there is some functionality available since g++ version 4.6 but it is not complete).
+
+you should install package **libboost-all-dev**.
+
+To generate executable files you will use **make** tool. 
+
+You need to install **valgrind** package and tools **helgrind** and **DRD** which will be very useful to study what is happening during our multithread execution.

@@ -27,3 +27,6 @@ To generate executable files you will use **make** tool.
 
 You need to install **valgrind** package and tools **helgrind** and **DRD** which will be very useful to study what is happening during our multithread execution.
 
+You could compile the problems and solutions going to its directory and running **Makefile**.
+
+[[

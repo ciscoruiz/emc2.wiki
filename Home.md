@@ -57,4 +57,5 @@ As you can see our problem now it is much cleaner.
 
 # Let's have some fun.
 [[First Session|Let's suffer one deadlock by not using RAII]]
+
 [[Second session|Let's suffer one deadlock by not using logical layers]]

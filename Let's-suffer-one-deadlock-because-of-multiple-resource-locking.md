@@ -9,3 +9,23 @@ Then T1 reserves R1 and then CPU scheduler gets it out. Then T2 starts to run an
 
 None of them will ever terminate, none of them will ever release its critical sections.
 
+In the worst case scenario, you could have sixty threads running in a _good_ way, they are locking theirs mutex in a _correct_ order (for example, first locks R2 and then locks R1, then releases R1 and then releases R2). But at some point a new functionality starts to lock in a _bad_ way (works over R1 and then R2), then all your threads will become locked in some (short) space of time.
+
+## Let's start
+We are going to describe this kind of problem on a “real” situation. Let’s imagine we need to implement a message broker who maintains a list of resources. In time to time these resources become unavailable and they will need some additional action to recover theirs functionality.
+
+When one resource becomes unavailable it will be annotated in the list of the agent who is responsible to recover its functionality, and it will be removed from the list of resources to use.
+
+There will be some threads running in parallel using resources by using the class ResourceBroker. This class will make a round-robin delivery over available resources.
+
+If one resource becomes unavailable then it will be managed by ResourceRecover until it will be available again.
+
+ResourceBroker maintains the list of resources to be used.
+
+ResourceRecover maintains the list of resources to be recovered.
+
+As you can imagine both list of resources must be mutually exclusive.
+* Try to understand why/where/when threads start.
+* Try to understand what threads are running.
+* Try to understand why/where/when threads terminate.
+* What would happen without join the thread?

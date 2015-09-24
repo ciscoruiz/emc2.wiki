@@ -7,7 +7,7 @@ You should study/compile/run the [source code](https://github.com/ciscoruiz/emc2
 
 The small source code is trying to subtract from an account until there is any money in it. Then something happens.
 
-## First step
+## Let's start
 * Try to understand why/where/when threads start.
 * Try to understand what threads are running.
 * Try to understand why/where/when threads terminate.

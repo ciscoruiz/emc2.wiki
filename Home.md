@@ -56,10 +56,10 @@ Run this code again, but this time you must indicate the suppression file:
 As you can see our problem now it is much cleaner.
 
 # Let's have some fun.
-[[First session|Let's suffer one deadlock by not using RAII]]
+[[First session - Do not lock/unlock mutex |Let's suffer one deadlock by not using RAII]]
 
-[[Second session|Let's suffer one deadlock by not using logical layers]]
+[[Second session - Logical layers|Let's suffer one deadlock by not using logical layers]]
 
-[[Third session|Let's suffer one deadlock because of multiple resource locking]]
+[[Third session - Resource acquisition order |Let's suffer one deadlock because of multiple resource locking]]
 
-[[Fourth session|Synchronizing threads]]
+[[Fourth session - Synchronizing threads |Synchronizing threads]]

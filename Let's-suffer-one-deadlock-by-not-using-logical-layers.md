@@ -2,9 +2,13 @@
 
 We have bad news, you do not need more than one thread and one Mutex to generate a deadlock, as you can see you can generate it with only one thread and only one mutex which is being misused.
 
-The good news is that this pattern of failure is easy to detect and it could be not much difficult to solve.
+The good news is that this pattern of failure is easy to detect and it should be easy to solve.
 
-You should study/compile/run the [source code](https://github.com/ciscoruiz/emc2/blob/master/problems/02_auto_deadlock/dirty.cpp) 
+You should study/compile/run the [source code](https://github.com/ciscoruiz/emc2/blob/master/problems/02_auto_deadlock/dirty.cpp):
+>cd problems/02_auto_deadlock<br/>
+>make<br/>
+>./dirty<br/> 
+
 
 ## Let's start
 * Try to understand why/where/when threads start.

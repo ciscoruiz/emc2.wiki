@@ -15,32 +15,33 @@ We are going to solve a very easy problem in three different ways, we will take 
 
 * Third case we are going to calculate every part of R in a parallel way by using std::async.
 
->$ ./future<p/>usual Result=2.14748e+09 Time=276 ms<p/>promiseAndFuture Result=2.14748e+09 Time=184 ms
->usingSync Result=2.14748e+09 Time=183 ms
-</p>
-$ ./future
-usual Result=2.14748e+09 Time=276 ms
-promiseAndFuture Result=2.14748e+09 Time=198 ms
-usingSync Result=2.14748e+09 Time=179 ms
-$ ./future
-usual Result=2.14748e+09 Time=274 ms
-promiseAndFuture Result=2.14748e+09 Time=181 ms
-usingSync Result=2.14748e+09 Time=179 ms
-$ ./future
-usual Result=2.14748e+09 Time=276 ms
-promiseAndFuture Result=2.14748e+09 Time=207 ms
-usingSync Result=2.14748e+09 Time=179 ms
-$ ./future
-usual Result=2.14748e+09 Time=278 ms
-promiseAndFuture Result=2.14748e+09 Time=176 ms
-usingSync Result=2.14748e+09 Time=189 ms
-$ ./future
-usual Result=2.14748e+09 Time=278 ms
-promiseAndFuture Result=2.14748e+09 Time=173 ms
-usingSync Result=2.14748e+09 Time=179 ms
-$ ./future
-usual Result=2.14748e+09 Time=274 ms
-promiseAndFuture Result=2.14748e+09 Time=181 ms
-usingSync Result=2.14748e+09 Time=179 ms
+>$ ./future<br/>
+>usual Result=2.14748e+09 Time=276 ms<br/>
+>promiseAndFuture Result=2.14748e+09 Time=184 ms<br/>
+usingSync Result=2.14748e+09 Time=183 ms<br/><br/>
+>$ ./future<br/>
+>usual Result=2.14748e+09 Time=276 ms<br/>
+>promiseAndFuture Result=2.14748e+09 Time=198 ms<br/>
+>usingSync Result=2.14748e+09 Time=179 ms<br/><br/>
+>$ ./future<br/>
+>usual Result=2.14748e+09 Time=274 ms<br/>
+>promiseAndFuture Result=2.14748e+09 Time=181 ms<br/>
+>usingSync Result=2.14748e+09 Time=179 ms<br/><br/>
+>$ ./future<br/>
+>usual Result=2.14748e+09 Time=276 ms<br/>
+>promiseAndFuture Result=2.14748e+09 Time=207 ms<br/>
+>usingSync Result=2.14748e+09 Time=179 ms<br/><br/>
+>$ ./future<br/>
+>usual Result=2.14748e+09 Time=278 ms<br/>
+>promiseAndFuture Result=2.14748e+09 Time=176 ms<br/>
+>usingSync Result=2.14748e+09 Time=189 ms<br/><br/>
+>$ ./future<br/>
+>usual Result=2.14748e+09 Time=278 ms<br/>
+>promiseAndFuture Result=2.14748e+09 Time=173 ms<br/>
+>usingSync Result=2.14748e+09 Time=179 ms<br/><br/>
+>$ ./future<br/>
+>usual Result=2.14748e+09 Time=274 ms<br/>
+>promiseAndFuture Result=2.14748e+09 Time=181 ms<br/>
+>usingSync Result=2.14748e+09 Time=179 ms<br/><br/>
 
 

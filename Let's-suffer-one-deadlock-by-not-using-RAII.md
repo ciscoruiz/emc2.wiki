@@ -3,7 +3,10 @@ RAII is the acronym for [Resource Acquisition Is Initialization](https://en.wiki
 
 This meant that we must not work with mutex directly, we must lock/unlock then by using any class new C++11 has available as RAII structure. This will assure that any mutex will remain blocked after an unexpected termination of the mutex owner happens.
 
-You should study/compile/run the [source code](https://github.com/ciscoruiz/emc2/blob/master/problems/01_RAII/dirty.cpp) 
+You should study/compile/run the [source code](https://github.com/ciscoruiz/emc2/blob/master/problems/01_RAII/dirty.cpp):
+>cd master/problems/01_RAII<br/>
+>make<br/>
+>./dirty<br/> 
 
 Notice that we can start a thread passing one static method (*withdraw*) and a list of arguments that match with the signature of the method. Now it is really easy to create a new thread.
 

@@ -5,6 +5,8 @@ This meant that we must not work with mutex directly, we must lock/unlock then b
 
 You should study/compile/run the [source code](https://github.com/ciscoruiz/emc2/blob/master/problems/01_RAII/dirty.cpp) 
 
+Notice that we can start a thread passing one static method (*withdraw*) and a list of arguments that match with the signature of the method. Now it is really easy to create a new thread.
+
 ```c++
 // This method will be called from every thread
 void withdraw  (Account& account, const int32_t value)
@@ -31,8 +33,6 @@ void main () {
    }
 }
 ```
-Notice that we can start a thread passing one static method (*withdraw*) and a list of arguments that match with the signature of the method. Now it is really easy to create a new thread.
-
 The small source code is trying to subtract from an account until there is any money in it. Then something happens.
 
 ## Let's start

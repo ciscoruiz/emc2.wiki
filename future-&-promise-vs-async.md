@@ -40,8 +40,95 @@ You can see the first way is always the slowest one. The second one is slightly 
 
 #Conclusions
 
-* The [sequential algorithm](https://github.com/ciscoruiz/emc2/blob/master/solutions/06_future/future.cpp#L46) which calculates the expression R has about 10 lines of code, but it is around 30% slower that parallel algorithms.
+#The sequential algorithm
+```c++
+void usual (const InputValues& values)
+{
+   long init = millisecond ();
 
-* The [future & promise algorithm](https://github.com/ciscoruiz/emc2/blob/master/solutions/06_future/future.cpp#L77) which calculates the expression R has about 30 lines of code, it is around 30% faster that sequential algorithms, but you have to write lot of code to perform the tasks. You have to think about how to run threads, how to join them, etc, etc.
+   double average = averageMethod (values);
+   int max = maxMethod (values);
+   int min = minMethod (values);
 
-* The [async algorigthm](https://github.com/ciscoruiz/emc2/blob/master/solutions/06_future/future.cpp#L104) which calculates R expression has about 15 lines of code, it is around 30% faster that sequential algorithm. I think it is offering the best relation between performance and complexity of the code. You could get similar performance to a pure future&promise solution but you only has to use a very high abstraction level to get the best of multithreading.
+   double result = max - min / average;
+
+   long end = millisecond ();
+
+   std::cout << __func__ << " Result=" << result << " Time=" << end - init << " ms" << std::endl;
+}
+```
+
+The algorithm calculates the expression R has about 10 lines of code, but it is around 30% slower that other parallel algorithms.
+
+# The future & promise algorithm
+
+```c++
+void averagePromise (std::promise <double>& prm, const InputValues& values)
+{
+   prm.set_value (averageMethod (values));
+}
+
+void maxPromise (std::promise <int>& promise, const InputValues& values)
+{
+   promise.set_value (maxMethod (values));
+}
+
+void minPromise (std::promise <int>& promise, const InputValues& values)
+{
+   promise.set_value (minMethod (values));
+}
+
+void promiseAndFuture (const std::vector<int>& values)
+{
+   long init = millisecond ();
+
+   std::promise <double> prmAvg;
+   std::future <double> futAvg = prmAvg.get_future ();  
+   std::thread (averagePromise, std::ref (prmAvg), std::ref (values)).detach ();
+     
+   std::promise <int> prmMax;
+   std::future <int> futMax = prmMax.get_future ();  
+   std::thread (maxPromise, std::ref (prmMax), std::ref (values)).detach ();
+   
+   std::promise <int> prmMin;
+   std::future <int> futMin = prmMin.get_future ();  
+   std::thread (minPromise, std::ref (prmMin), std::ref (values)).detach ();
+   
+   double average = futAvg.get ();
+   int max = futMax.get ();
+   int min = futMin.get ();
+
+   double result = max - min / average;
+
+   long end = millisecond ();
+
+   std::cout << __func__ << " Result=" << result << " Time=" << end - init << " ms" << std::endl;    
+}
+```
+
+The function calculates the expression R has about 40 lines of code, it is around 30% faster that sequential algorithms, but you have to write lot of code to perform the tasks. You have to think about how to run threads, how to join them, etc, etc.
+
+# The async algorigthm
+
+```c++
+void usingSync (const std::vector<int>& values)
+{
+   long init = millisecond ();
+   
+   std::future <double> futAvg = std::async (std::launch::async, averageMethod, std::ref (values));
+   std::future <int> futMax = std::async (std::launch::async, maxMethod, std::ref (values));
+   std::future <int> futMin = std::async (std::launch::async, minMethod, std::ref (values));
+   
+   double average = futAvg.get ();
+   int max = futMax.get ();
+   int min = futMin.get ();
+
+   double result = max - min / average;
+
+   long end = millisecond ();
+
+   std::cout << __func__ << " Result=" << result << " Time=" << end - init << " ms" << std::endl;    
+}
+```
+
+The function calculates R expression has about 15 lines of code, it is around 30% faster that sequential algorithm. I think it is offering the best relation between performance and complexity of the code. You could get similar performance to a pure future&promise solution but you only has to use a very high abstraction level to get the best of multithreading.

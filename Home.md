@@ -60,8 +60,8 @@ As you can see our problem now it is much cleaner.
 
 [[Second session - Logical layers|Let's suffer one deadlock by not using logical layers]]
 
-[[Third session - Resource acquisition order |Let's suffer one deadlock because of multiple resource locking]]
+[[Third session - Resource acquisition order|Let's suffer one deadlock because of multiple resource locking]]
 
-[[Fourth session - Synchronizing threads |Synchronizing threads]]
+[[Fourth session - Synchronizing threads|Synchronizing threads]]
 
-[[Fifth session - sequential vs parallel [future & promise vs async]]]
+[[Fifth session - Sequential vs ways of parallelization|future & promise vs async]]

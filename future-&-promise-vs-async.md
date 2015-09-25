@@ -15,6 +15,8 @@ We are going to solve a very easy problem in three different ways, we will take 
 
 * Third case we are going to calculate every part of R in a parallel way by using std::async.
 
+By running _future_ we will get this times:
+
 >$ ./future<br/>
 >usual Result=2.14748e+09 Time=276 ms<br/>
 >promiseAndFuture Result=2.14748e+09 Time=184 ms<br/>

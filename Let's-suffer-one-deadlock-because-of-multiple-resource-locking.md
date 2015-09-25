@@ -28,15 +28,89 @@ If one resource becomes unavailable then it will be managed by [ResourceBroker](
 
 There will be a lot of threads running the next function:
 
-> [void brokerMethod (ResourceBroker& broker, ResourceRecover& recover)]
-(https://github.com/ciscoruiz/emc2/blob/master/problems/03_nested_resources/dirty.cpp#L10)
+```c++
+void brokerMethod (ResourceBroker& broker, ResourceRecover& recover)
+{
+   for (int ii = 0; ii < 1000; ++ ii) {
+      std::unique_lock <std::mutex> r1 (broker.getMutex ());
+
+      try {
+         std::shared_ptr <Resource> resource = broker.select (r1);
+         
+         try {
+            resource->use (ii);
+         }
+         catch (std::runtime_error& ex) {
+            broker.erase (r1, resource);            
+            std::unique_lock <std::mutex> r2 (recover.getMutex ());      
+            recover.error (r2, resource);
+         }
+      }
+      catch (std::runtime_error& ex) {
+    	  std::this_thread::yield();
+      }               
+   }  
+}
+```
 
 Notice that one thread will yield its CPU slot to another thread when it cannot get any resource. Notice order of resources acquisition.
 
 There will be only one thread running the recovery method:
-> [void recoverMethod (ResourceBroker& broker, ResourceRecover& recover)] (https://github.com/ciscoruiz/emc2/blob/master/problems/03_nested_resources/dirty.cpp#L33)
 
-The [main](https://github.com/ciscoruiz/emc2/blob/master/problems/03_nested_resources/dirty.cpp#L57)  method will create threads to run this two operations.
+```c++
+void recoverMethod (ResourceBroker& broker, ResourceRecover& recover)
+{
+   while (true) {
+      std::unique_lock <std::mutex> r2 (recover.getMutex ());      
+      
+      while (recover.resource_size () == 0)
+         recover.wait (r2);
+      
+      ResourceRecover::resource_iterator ii = recover.resource_begin ();
+      
+      while (ii != recover.resource_end ()) {
+         auto resource = ResourceRecover::resource (ii);
+         
+         if (resource->recover ()) {
+            std::unique_lock <std::mutex> r1 (broker.getMutex ());
+            broker.insert (r1, resource);
+            ii = recover.erase (r2, ii);            
+            continue;
+         }
+         ++ ii;
+      }      
+   }
+}
+```
+
+The **main** method will create threads to run this two operations.
+
+```c++
+int main ()
+{
+   ResourceBroker broker;
+   ResourceRecover recover;
+   
+   std::vector <std::thread> threads;
+   
+   for (int ii = 0; ii < 10; ++ ii) {
+      std::shared_ptr <Resource> resource (new Resource (ii, 80));
+      broker.initialize(resource);
+   }   
+   
+   for (int ii = 0; ii < 10; ++ ii) {
+      threads.push_back (std::thread (brokerMethod, std::ref (broker), std::ref (recover)));
+   }
+   
+   std::thread thrRecover (recoverMethod, std::ref (broker), std::ref (recover));
+   thrRecover.detach ();
+   
+   for (std::thread& thr : threads)
+      thr.join ();
+   
+   return 0;
+}
+```
 
 Notice that we are using a detached thread to manage recovery task, then you does not have to join to wait to finish this thread. It will terminate when the main program terminates. It is an usual way of doing background operations.
 

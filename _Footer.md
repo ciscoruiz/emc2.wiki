@@ -1,0 +1,1 @@
+![](http://www.technicolor.com/sites/default/files/styles/slider_main_large/public/medialib/image/slider/technical-community_banner.jpg?itok=20ikNXbM)

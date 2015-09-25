@@ -3,9 +3,7 @@
 _Divide and Conquer_ using futures and promises or async methods.
 
 With this three new classes defined by C++11 we can get lot of benefits from multithreading programing but in an easier way. We are going to calculate the next mathematical formula in three different ways:
->R = max(values) - min(values) + Sum(values)
-
-We _values_ is a random list of 100 M of integers.
+>R = max(values) - min(values) + Sum(values) | _values_ is a random list of 100 M of integers.
 
 We are going to solve a very easy problem in three different ways, we will take note of the time needed to make the calculation:
 

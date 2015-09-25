@@ -18,7 +18,10 @@ We are going to describe this kind of problem on a “real” situation. Let’s
 
 When one resource becomes unavailable it will be annotated in the list of the agent who is responsible to recover its functionality, and it will be removed from the list of resources to use.
 
-You should study/compile/run the [source code](https://github.com/ciscoruiz/emc2/tree/master/problems/03_nested_resources) 
+You should study/compile/run the [source code](https://github.com/ciscoruiz/emc2/tree/master/problems/03_nested_resources):
+>cd master/problems/03_nested_resources<br/>
+>make<br/>
+>./dirty<br/> 
 
 There will be some threads running in parallel using resources by using the class [ResourceBroker](https://github.com/ciscoruiz/emc2/blob/master/problems/03_nested_resources/ResourceBroker.hpp). This class will make a round-robin delivery over available resources.
 
@@ -112,7 +115,7 @@ int main ()
 }
 ```
 
-Notice that we are using a detached thread to manage recovery task, then you does not have to join to wait to finish this thread. It will terminate when the main program terminates. It is an usual way of doing background operations.
+Notice that we are using a detached thread to manage recovery task, then you it does not have to join to wait to finish this thread. It will terminate when the main program terminates. It is an usual way of doing background operations.
 
 As you can imagine both list of resources must be mutually exclusive.
 * Try to identify T1, T2, R1 and R2.

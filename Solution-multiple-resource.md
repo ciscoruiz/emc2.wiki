@@ -1,0 +1,31 @@
+# Solution
+
+The current code has the problem that ___recoveryMethod___ and ___brokerMethod___ are acquiring resources in a different order.
+
+The first one need to lock access to the list of _offline_ resources and then, if any of them are recovered it will need to lock access to the list of _available_ resources.
+
+The second one need to lock access to the list of _available_ resources, and when any of them fails it will need to lock access to the list of _offline_ resources.
+
+***
+
+The first solution consists in acquire the mutex in the same order in every part of code that needs a critical section which R1 and R2 acquired simultaneosly.
+
+***
+
+The second solution consists in use method [std::lock](http://en.cppreference.com/w/cpp/thread/lock) which receives the list of mutex to acquire, it will asure that they are acquired successfully no matters what order they were acquired by other threads.
+
+Then instead of using a default RAII to acquire mutex we will use:
+
+```c++
+  for (int ii = 0; ii < 1000; ++ ii) {
+      std::lock (recover.getMutex (), broker.getMutex ());
+   
+      std::unique_lock <std::mutex> r2 (recover.getMutex (), std::adopt_lock);            
+      std::unique_lock <std::mutex> r1 (broker.getMutex (), std::adopt_lock);
+...
+...
+...
+}
+```
+
+

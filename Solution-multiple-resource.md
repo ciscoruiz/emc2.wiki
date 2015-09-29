@@ -28,4 +28,8 @@ Then instead of using a default RAII to acquire mutex we will use:
 }
 ```
 
+r1 and r2 does not acquire the associated mutex, they will inherit the locks done by previous call to [std::lock](http://en.cppreference.com/w/cpp/thread/lock), but they will release the mutex when they reach the end of the scope r1 and r2.
+
+
+
 

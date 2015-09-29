@@ -8,11 +8,11 @@ The second one need to lock access to the list of _available_ resources, and whe
 
 ***
 
-The (first solution)[https://github.com/ciscoruiz/emc2/blob/master/solutions/03_nested_resources/clean_code_01.cpp] consists in acquire the mutex in the same order in every part of code that needs a critical section which R1 and R2 acquired simultaneosly.
+The [first solution](https://github.com/ciscoruiz/emc2/blob/master/solutions/03_nested_resources/clean_code_01.cpp) consists in acquire the mutex in the same order in every part of code that needs a critical section which R1 and R2 acquired simultaneosly.
 
 ***
 
-The (second solution)[https://github.com/ciscoruiz/emc2/blob/master/solutions/03_nested_resources/clean_code_02.cpp] consists in use method [std::lock](http://en.cppreference.com/w/cpp/thread/lock) which receives the list of mutex to acquire, it will asure that they are acquired successfully no matters what order they were acquired by other threads.
+The [second solution](https://github.com/ciscoruiz/emc2/blob/master/solutions/03_nested_resources/clean_code_02.cpp) consists in use method [std::lock](http://en.cppreference.com/w/cpp/thread/lock) which receives the list of mutex to acquire, it will asure that they are acquired successfully no matters what order they were acquired by other threads.
 
 Then instead of using a default RAII to acquire mutex we will use:
 

@@ -1,5 +1,5 @@
 ## Solution
-In this problem the first solution is NEVER user lock/unlock over an mutex.
+In this problem the first solution is NEVER user lock/unlock to adquire a mutex.
 
 ```c++
    void withdraw (int32_t value) throw (std::runtime_error) {

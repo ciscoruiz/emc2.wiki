@@ -38,4 +38,5 @@ The solution is to use some of the RAII's structure that c++11 offers to us, the
 
 No matter what happens in this method the mutex will always be unlocked before going out of scope.
 
+Go [here](https://github.com/ciscoruiz/emc2/tree/master/solutions/01_RAII) to see and run the full revision 
 

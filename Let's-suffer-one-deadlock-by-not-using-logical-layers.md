@@ -18,7 +18,7 @@ You should study/compile/run the [source code](https://github.com/ciscoruiz/emc2
 * Try to think about how it is possible an only one thread locks itself.
 
 ## Solution
-Try to change the code in dirty to solve the problem. There is two main ways to solve the problem. [[Suggested Solution|Solution Logical Layers]].
+Try to change the code in dirty to solve the problem. There is two main ways to solve the problem. [[Suggested Solutions|Solution Logical Layers]].
 
 The first way to solve the problem must be very straight forward, but you can read some cons about your possible solution in [Recursive Lock (Mutex) vs Non-Recursive Lock (Mutex)](http://stackoverflow.com/questions/187761/recursive-lock-mutex-vs-non-recursive-lock-mutex).
 

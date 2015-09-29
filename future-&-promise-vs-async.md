@@ -11,7 +11,7 @@ We are going to solve a very easy problem in three different ways, we will take 
 
 * Second case we are going to calculate every part of R in a parallel way by using threads and the corresponding promise and future.
 
-* Third case we are going to calculate every part of R in a parallel way by using std::async.
+* Third case we are going to calculate every part of R in a parallel way by using [std::async](http://es.cppreference.com/w/cpp/thread/async)
 
 By running _future_ we will get this times:
 
@@ -36,7 +36,7 @@ usingSync Result=2.14748e+09 Time=183 ms<br/><br/>
 >promiseAndFuture Result=2.14748e+09 Time=173 ms<br/>
 >usingSync Result=2.14748e+09 Time=179 ms<br/><br/>
 
-You can see the first way is always the slowest one. The second one is slightly faster than the third one, but is easy to explain because std::async has to deal with lot of details that our custom solution can ignore.
+You can see the first way is always the slowest one. The second one is slightly faster than the third one, but is easy to explain because [std::async](http://es.cppreference.com/w/cpp/thread/async) has to deal with lot of details that our custom solution can ignore.
 
 #Conclusions
 

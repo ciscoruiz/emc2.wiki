@@ -45,4 +45,4 @@ The small source code is trying to subtract from an account until there is any m
 * What would happen without join the thread?
 
 ## Solution
-Try to change the code in dirty to solve the problem. 
+Try to change this dirty code to solve the problem. [[Suggested solution|Solution RAII]]

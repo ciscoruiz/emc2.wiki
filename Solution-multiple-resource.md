@@ -12,7 +12,7 @@ The [first solution](https://github.com/ciscoruiz/emc2/blob/master/solutions/03_
 
 ***
 
-The [second solution](https://github.com/ciscoruiz/emc2/blob/master/solutions/03_nested_resources/clean_code_02.cpp) consists in use method [std::lock](http://en.cppreference.com/w/cpp/thread/lock) which receives the list of mutex to acquire, it will asure that they are acquired successfully no matters what order they were acquired by other threads.
+The [second solution](https://github.com/ciscoruiz/emc2/blob/master/solutions/03_nested_resources/clean_code_02.cpp) consists in using method [std::lock](http://en.cppreference.com/w/cpp/thread/lock) which receives the list of mutexs to acquire, it will asure that they are acquired successfully no matters what order they were acquired by other threads.
 
 Then instead of using a default RAII to acquire mutex we will use:
 

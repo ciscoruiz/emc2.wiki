@@ -47,6 +47,13 @@ Both tools can detect hundreds of false errors related with STL, boost and other
 
 You have helgrind.supp and drd.supp which contain pre-generated filters to avoid too much noise around our issue.
 
+You should generate your own suppression file because it is very specific for your OS. Run next commands to generate:
+>  valgrind --tool=helgrind  --gen-suppressions=all --log-file=temporary ./dirty
+
+>  cat temporary | ../../common/suppression.sh > helgrind.supp
+
+You can read a more detailed information in https://wiki.wxwidgets.org/Valgrind_Suppression_File_Howto
+
 Run this code again, but this time you must indicate the suppression file:
 
 > valgrind -v --tool=helgrind --suppressions=helgrind.supp ./dirty
